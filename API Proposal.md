@@ -1,11 +1,11 @@
 ## Intro
 
-OK, so this is the way I see a new web API for OSPy designed. I want it to be a proper, modern web-API built on the CRUD principle using JSON as a container format. In HTML terms that means using the POST/GET/PUT/DELETE methods that mostly resemble Create, Read, Update and Delete. For more - [RFC-2616](HTTP Method definitions http://tools.ietf.org/html/rfc2616.html#section-9). These are the verbs (actions) that can be executed on nouns -- the objects of interest for us. 
+OK, so this is the way I see a new web API for OSPy designed. I want it to be a proper, modern web-API built on the CRUD principle using JSON as data-container format. In HTML terms that means using the POST/GET/PUT/DELETE methods that mostly resemble Create, Read, Update and Delete. For more - [RFC-2616](HTTP Method definitions http://tools.ietf.org/html/rfc2616.html#section-9). These are the verbs (actions) that can be executed on nouns -- the objects of interest for us. 
 
 ### HTTP Method Mapping
 |Method|Mapping|
 |:--|:--|
-GET|Get/List object/s
+GET|Get / List object/s
 PUT|Update / modify object/s
 POST|Create new object/s 
 DELETE|Delete object/s
@@ -18,7 +18,7 @@ Before getting into detailing the meaty part some notes :
   
 This way we keep the API constant and stable for a certain version of the API and clients "speaking" that level should be able to work ok, even after there is a second, third and so on releases of the API. As I said, in this particular case this seems to me a bit of an overkill.
 ### Objects and collections
-We have the following (coarsely defined) "objects" currently :
+We have the following (coarsely defined) groups of "objects" currently :
   * Programs
   * Stations
   * Options
@@ -50,7 +50,7 @@ TODO
     "end" : string, HH:MM:SS format, recurring scheduling only
     "day_of_week": list of integers, days of the week the program needs to run on, week cycle programs only
     "recur": string, "days:after", recur [days] days apart, staring on the [after]th day. [days]<30. interval programs only
-    "stations": list of strings, station_ids that will be triggered by the program 
+    "stations": list of integers, station_ids that will be triggered by the program 
 }
 ```
 #### GET
@@ -333,3 +333,58 @@ Restart System :
 
 Pull latest from git and restart :
 `POST` `/system/?do=git_upgrade`
+
+## Plug-Ins
+Access point to everything plug-in related.
+
+TODO: ? plugin repository, format, deployment structure...
+### /plugins/plugin_id
+plugin specific API calls go under 
+
+`/plugins/plugin_id/<whatever the plugin adds>`
+
+### JSON Format
+```json
+{
+    "id": integer, Read-Only. A name maybe a better id in this particular case
+    "enabled": bool,
+    "name": string,
+    "description": string,
+    "status": string, plugin status as reported by the plugin's get_status() method
+    ....
+}
+```
+#### GET
+Returns a single plugin data. Example :
+`GET` `/plugins/1`
+Returns 
+```json
+{
+    "id": 1
+    "enabled": true,
+    "name": "A mega cool plugin for OSPy",
+    "description": "World's most famous OSPy plugin"
+    "status": "Working, of course"
+    ....
+}
+```
+#### POST
+TODO
+#### PUT
+TODO
+#### DELETE
+TODO
+#### Actions
+TODO
+### /plugins/
+TODO
+#### GET
+List of plugin_info as defined in GET /plugin/plugin_id
+#### POST
+TODO
+#### PUT
+TODO
+#### DELETE
+TODO
+#### Actions
+TODO
