@@ -1,6 +1,3 @@
-teodoryantcheff: Here are my thoughts about the API. Still a WIP, but the general idea should be clear.
-
-
 ## Intro
 
 OK, so this is the way I see a new web API for OSPy designed. I want it to be a proper, modern web-API built on the CRUD principle using JSON as a container format. In HTML terms that means using the POST/GET/PUT/DELETE methods that mostly resemble Create, Read, Update and Delete. For more - [RFC-2616](HTTP Method definitions http://tools.ietf.org/html/rfc2616.html#section-9). These are the verbs (actions) that can be executed on nouns -- the objects of interest for us. 
@@ -37,20 +34,80 @@ Regarding `object_id`s - we have these even now, though they are more of an impl
 Since CRUD specifies how one acts *on* objects' definitions we need a way to implement _actions *with*_ these objects. Meaning that stuff like "start this program now", "manual station control" and such, need a way to be cleanly implemented in the API. I propose the `/?do=[action]` notation. See below for more info
 
 ## Programs
-TBD
+TODO
 ### /programs/program_id
 ### JSON Format
+```json
+{
+    "id": integer, Read-Only
+    "enabled": bool,
+    "name": string,
+    "type": string, one of ["days of week", "interval"]
+    "start" : string, HH:MM:SS format
+    "duration" : string, HH:MM:SS format
+    "scheduling: : string, one of ["single", "recurring"]
+    "repeat": string, HH:MM:SS format, recurring scheduling only
+    "end" : string, HH:MM:SS format, recurring scheduling only
+    "day_of_week": list of integers, days of the week the program needs to run on, week cycle programs only
+    "recur": string, "days:after", recur [days] days apart, staring on the [after]th day. [days]<30. interval programs only
+    "stations": list of strings, station_ids that will be triggered by the program 
+}
+```
 #### GET
+Returns a single station_info entry. Example :
+`GET` `/programs/1`
+Returns (a weekly cycle, every week day, single pass program)
+```json
+{
+    "id": 1,
+    "enabled": true,
+    "name": "Weekly demo program",
+    "type": "days of week",
+    "start" : "06:45:00",
+    "duration" : "00:20:00",
+    "scheduling: : "single",
+    "day_of_week": [1, 2, 3, 4, 5, 6, 7],
+    "stations": [1, 3, 6, 7]
+}
+```
+
+`GET` `/programs/2`
+Returns (Interval cycle, repeat every 3 days,recurring every hour and 40 minutes until 20:30)
+```json
+{
+    "id": 2,
+    "enabled": true,
+    "name": "Interval demo program",
+    "type": "interval",
+    "start" : "06:45:00",
+    "duration" : "00:20:00",
+    "scheduling: : "recurring",
+    "repeat" : "01:40:00",
+    "end" : "20:30:00",
+    "recur": "3:2",
+    "stations": [2, 4, 5, 11]
+}
+```
 #### POST
+TODO
 #### PUT
+TODO
 #### DELETE
+TODO
 #### Actions
+TODO
 ### /programs/
+TODO
 #### GET
+TODO
 #### POST
+TODO
 #### PUT
+TODO
 #### DELETE
+TODO
 #### Actions
+TODO
 
 ## Stations
 ### JSON Format
