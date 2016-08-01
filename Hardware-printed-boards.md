@@ -5,6 +5,7 @@
 
 **Pin assignment Raspberry Pixx and HW board**
 ![pin assignment](https://pihrt.com/images/pihrt/raspberry/sprinkler/__ospy_nova_verze/gpio_connect.jpg)
+[maximize images](https://pihrt.com/images/pihrt/raspberry/sprinkler/__ospy_nova_verze/schema_ospy_09102015.png)
 
 **Photo OSPy board**
 ![photo](https://pihrt.com/images/pihrt/raspberry/sprinkler/__ospy_nova_verze/IMG_20151009_113805.jpg)
