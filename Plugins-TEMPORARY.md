@@ -36,5 +36,14 @@
 ![ups monitor](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/ups.jpg)
 * https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/ups_adj/README.md
 
+## volt_temp_da  
+![voltage and temperature monitor](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/voltage.jpg)
+* https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/volt_temp_da/README.md
 
+## webcam        
+![webcam](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/webcam.jpg)
+* https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/webcam/README.md
 
+## wind_monitor       
+![wind monitor](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/wind.jpg)
+* https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/wind_monitor/README.md
