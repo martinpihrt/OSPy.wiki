@@ -47,3 +47,11 @@
 ## wind_monitor       
 ![wind monitor](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/wind.jpg)
 * https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/wind_monitor/README.md
+
+## water_meter       
+![water meter](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/watermeter.jpg)
+* https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/water_meter/README.md
+
+## sms_adj  
+![sms modem](https://pihrt.com/images/pihrt/raspberry/sprinkler/cz/sms.jpg)
+* https://github.com/martinpihrt/OSPy-plugins-temp/blob/master/plugins/sms_adj/README.md
