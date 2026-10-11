@@ -1,0 +1,1 @@
+[OSPy repository](https://github.com/martinpihrt/OSPy) · [Releases](https://github.com/martinpihrt/OSPy/releases/latest) · [Plug-ins](https://github.com/martinpihrt/OSPy-plugins) · [Issues](https://github.com/martinpihrt/OSPy/issues) · [Discussions](https://github.com/martinpihrt/OSPy/discussions)
