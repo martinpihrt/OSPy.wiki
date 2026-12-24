@@ -4,7 +4,7 @@ OSPy vodic za web interfejs na srpskom jeziku
 ## Izvorni mobilni API
 
 Pogledajte potpunu
-[Mobile API v1 dokumentaciju](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md), dostupnu i u
+[Mobile API v1 dokumentaciju](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md), dostupnu i u
 OSPy pomoći u odeljku **API**.
 
 ## Mobilne aplikacije i trenutna obaveštenja
@@ -15,7 +15,9 @@ Za push OSPy ne čeka da se aplikacija poveže. Odgovarajući događaj ulazi u o
 
 U **Opcije → Mobilne aplikacije**, između kartica **Korisnici** i **Bezbednost**, administrator podešava HTTPS adresu push relay servisa i uključuje trenutna obaveštenja. Push je podrazumevano isključen, ali je izmenljivo polje relay servisa unapred popunjeno zvaničnom OSPy relay adresom. Stranica koristi isti spisak uparenih uređaja kao mobilni API i prikazuje korisnika, ulogu, verziju aplikacije, vreme uparivanja i poslednje aktivnosti, push status i poslednju uspešnu ili neuspešnu isporuku. Za svaki telefon mogu se izabrati kategorije pokretanja i zaustavljanja stanice, kiše, dijagnostike, ažuriranja i ostalih događaja. Moguće je poslati test, odjaviti push ili opozvati ceo uređaj zajedno sa tokenima za prijavu. Aktivni uređaj mora prvo biti opozvan pre trajnog brisanja zapisa; opozvani zapisi mogu se brisati pojedinačno ili svi zajedno. Ponovno prijavljivanje sa iste sačuvane Android instalacije koristi njen postojeći identitet i zamenjuje tokene bez dodavanja novog reda.
 
-OSPy ne čuva Firebase ključeve niti FCM token telefona. Mobilna aplikacija registruje FCM token direktno kod relay servisa; OSPy dobija samo neproziran identifikator pretplate i tajnu za potpis ograničenu na instalaciju. Potpisani događaji šalju se kroz poseban ograničen radni proces, pa nedostupni Internet ili relay ne odlažu planer ni ventile. Push je podrazumevano isključen i zahteva HTTPS. Periodična sinhronizacija dok je aplikacija otvorena ostaje rezervni mehanizam. Tačan ugovor je opisan u [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md#immediate-push-notifications).
+Dugme **Dnevnik komunikacije** otvara trajnu dijagnostiku bez tajnih podataka za uparivanje, ponovnu prijavu, obnovu ili odbijanje osvežavajućeg tokena, odjavu, opoziv uređaja i push isporuku. Administrator može filtrirati prema uređaju i korisniku, pretraživati, kopirati prikazane rezultate, obrisati istoriju i postaviti njen kružni broj zapisa. Podrazumevano se čuva 1000 zapisa; lozinke, tokeni, kodovi drugog faktora, FCM tokeni i tajne za potpis se ne čuvaju.
+
+OSPy ne čuva Firebase ključeve niti FCM token telefona. Mobilna aplikacija registruje FCM token direktno kod relay servisa; OSPy dobija samo neproziran identifikator pretplate i tajnu za potpis ograničenu na instalaciju. Potpisani događaji šalju se kroz poseban ograničen radni proces, pa nedostupni Internet ili relay ne odlažu planer ni ventile. Push je podrazumevano isključen i zahteva HTTPS. Periodična sinhronizacija dok je aplikacija otvorena ostaje rezervni mehanizam. Tačan ugovor je opisan u [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 Zajedničko podnožje OSPy sadrži direktnu vezu do zvanične Android aplikacije u prodavnici Google Play.
 
@@ -293,6 +295,8 @@ Kada Dijagnostika prikaže **Spremnost SQLite primary beta: Spremno**, Opcije om
 wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
+
+Инсталатер прави или поново користи `.venv` и покреће OSPy његовим Python-ом. За постојећу нативну услугу изаберите **Prepare or repair the existing OSPy virtual environment**. Подешавања, додаци, Git грана, пријава и тунели остају сачувани; ако покретање не успе, враћа се претходна конфигурација услуге. Потребан је Python 3.11.2 или новији. Погледајте [прелазак на окружење](Installation#python-virtual-environment-and-existing-installations).
 
 Мени одваја основне захтеве од опционих MQTT и мултимедијалних пакета. Изаберите `/opt` или матични директоријум корисника који је покренуо скрипт. Инсталатор никада не брише, ресетује нити аутоматски ажурира постојећу Git копију. Прави услугу из верзионисаног systemd шаблона, покреће је и проверава стање; при грешци приказује последње поруке услуге. Поновно покретање се препоручује само после I²C или промена група. Успешна инсталација је доступна на порту 8080. Детаљан безбедан поступак, ручно ажурирање и локални опоравак налога описани су у документу Помоћи **Clean installation**.
 
@@ -1416,6 +1420,7 @@ plugins/
 Провера е-поштом је доступна само када је **E-mail Notifications SSL** инсталиран, покренут и има подешен SMTP сервер, налог, лозинку и примаоца. При укључивању OSPy одмах шаље код за потврду. Кодови за пријаву важе пет минута и никада се не стављају у ред додатка за касније слање.
 
 После укључивања безбедно сачувајте приказане једнократне резервне кодове. Сваки може једном заменити други фактор, а затим се брише; кодови се више не приказују. Промена или искључивање 2FA поништава све запамћене пријаве прегледача. Ако изгубите телефон или е-пошта није доступна, употребите резервни код; без њега вратите резервну копију подешавања или локално ресетујте 2FA на OSPy уређају.
+* [MCP Server](MCP-Server) — Потврђени MCP приступ за Codex и компатибилне AI клијенте: дијагностика, временски ограничена контрола наводњавања и конфигурација према засебним дозволама клијената. Додатак нуди управљање клијентима и токенима, текући приказ инсталације зависности и изричиту регистрацију алата других додатака.
 
 ----
 

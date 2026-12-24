@@ -4,7 +4,7 @@ OSPy Webinterface-Anleitung auf Deutsch
 ## Native Mobile-API
 
 Siehe die vollständige
-[Mobile API v1-Dokumentation](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md), die auch in
+[Mobile API v1-Dokumentation](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md), die auch in
 der OSPy-Hilfe unter **API** verfügbar ist.
 
 ## Mobile Anwendungen und sofortige Benachrichtigungen
@@ -15,7 +15,9 @@ Für Push wartet OSPy nicht auf eine Verbindung der App. Ein passendes Ereignis 
 
 Unter **Optionen → Mobile Anwendungen**, zwischen **Benutzer** und **Sicherheit**, konfiguriert ein Administrator das HTTPS-Push-Relay und aktiviert sofortige Benachrichtigungen. Push bleibt standardmäßig deaktiviert, während das bearbeitbare Relay-Feld mit der offiziellen OSPy-Relay-Adresse vorbelegt ist. Die Seite verwendet dieselbe Liste gekoppelter Geräte wie die mobile API und zeigt Benutzer, Rolle, App-Version, Kopplungszeit, letzte Aktivität, Push-Status sowie die letzte erfolgreiche oder fehlgeschlagene Zustellung. Kategorien für Stationsstart, Stationsstopp, Regen, Diagnose, Aktualisierungen und sonstige Ereignisse sind pro Telefon wählbar. Außerdem können ein Test gesendet, Push abgemeldet oder das gesamte Gerät einschließlich seiner Anmeldetoken widerrufen werden. Ein aktives Gerät muss vor dem endgültigen Löschen seines Datensatzes zuerst widerrufen werden; widerrufene Datensätze können einzeln oder gemeinsam gelöscht werden. Eine erneute Anmeldung derselben gespeicherten Android-Installation verwendet deren bestehende Identität und ersetzt die Token, ohne eine weitere Zeile anzulegen.
 
-OSPy speichert weder Firebase-Schlüssel noch den FCM-Token des Telefons. Die mobile App registriert den FCM-Token direkt beim Relay; OSPy erhält nur eine undurchsichtige Abonnement-ID und ein installationsbezogenes Signiergeheimnis. Signierte Ereignisse werden in einem separaten begrenzten Worker versendet, sodass ein Ausfall von Internet oder Relay weder Zeitplaner noch Ventile verzögert. Push ist standardmäßig deaktiviert und erfordert HTTPS. Die periodische Synchronisierung bei geöffneter App bleibt als Rückfall erhalten. Der genaue Vertrag steht in [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md#immediate-push-notifications).
+Die Schaltfläche **Kommunikationsprotokoll** öffnet dauerhafte, bereinigte Diagnosen für Kopplung, erneute Anmeldung, Erneuerung oder Ablehnung von Aktualisierungstoken, Abmeldung, Gerätewiderruf und Push-Zustellung. Administratoren können nach Gerät und Benutzer filtern, suchen, die angezeigten Ergebnisse kopieren, den Verlauf löschen und dessen kreisförmige Größe festlegen. Standard sind 1.000 Einträge; Passwörter, Token, Zwei-Faktor-Codes, FCM-Token und Signaturgeheimnisse werden nicht gespeichert.
+
+OSPy speichert weder Firebase-Schlüssel noch den FCM-Token des Telefons. Die mobile App registriert den FCM-Token direkt beim Relay; OSPy erhält nur eine undurchsichtige Abonnement-ID und ein installationsbezogenes Signiergeheimnis. Signierte Ereignisse werden in einem separaten begrenzten Worker versendet, sodass ein Ausfall von Internet oder Relay weder Zeitplaner noch Ventile verzögert. Push ist standardmäßig deaktiviert und erfordert HTTPS. Die periodische Synchronisierung bei geöffneter App bleibt als Rückfall erhalten. Der genaue Vertrag steht in [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 Die gemeinsame OSPy-Fußzeile enthält einen direkten Link zur offiziellen Android-Anwendung in Google Play.
 
@@ -293,6 +295,8 @@ Denken Sie daran: Bei Raspberry Pi-Befehlen muss die Groß-/Kleinschreibung beac
 wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
+
+Das Installationsprogramm erstellt oder verwendet `.venv` und startet OSPy mit dessen Python. Für einen vorhandenen nativen Dienst wählen Sie **Prepare or repair the existing OSPy virtual environment**. Einstellungen, Plugins, Git-Zweig, Anmeldung und Tunnel bleiben erhalten; bei einem fehlgeschlagenen Start wird die vorherige Dienstkonfiguration wiederhergestellt. Python 3.11.2 oder neuer ist erforderlich. Siehe [Umstellung der Umgebung](Installation#python-virtual-environment-and-existing-installations).
 
 Das Menü trennt die Kernanforderungen von optionalen MQTT- und Multimedia-Paketen. Wählen Sie `/opt` oder das Home-Verzeichnis des aufrufenden Benutzers. Eine vorhandene Git-Installation wird niemals gelöscht, zurückgesetzt oder automatisch aktualisiert. Der Installer erstellt den Dienst aus der versionierten systemd-Vorlage, startet ihn und prüft seinen Zustand; bei einem Startfehler werden die letzten Dienstmeldungen angezeigt. Ein Neustart wird nur für I²C- oder Gruppenänderungen empfohlen. Eine erfolgreiche Installation ist über Port 8080 erreichbar. Ausführliche sichere Schritte, manuelle Aktualisierung und lokale Kontowiederherstellung stehen im Hilfedokument **Clean installation**.
 
@@ -1440,6 +1444,8 @@ Statische Dateien sind unter `/plugins/plugin_name/static/...` verfügbar. Skrip
 * Network Ping Monitor (Überwachung der Verfügbarkeit von 3 Geräten im Netzwerk).
 * Weather Dashboard (Anzeigewerte aus anderen Erweiterungen im Stil von Uhrzeigern) Version 2.0
 * Thermostat
+* [MCP Server](MCP-Server) — Authentifizierter MCP-Zugriff für Codex und kompatible KI-Clients: Diagnose, zeitlich begrenzte Bewässerungssteuerung und Konfiguration nach getrennten Client-Berechtigungen. Das Plugin bietet Client- und Tokenverwaltung, laufende Ausgaben der Abhängigkeitsinstallation und eine ausdrückliche Werkzeugregistrierung für andere Plugins.
+
 ----
 
 # Abmelden

@@ -4,7 +4,7 @@ Przewodnik po interfejsie webowym OSPy w jezyku polskim
 ## Natywne API mobilne
 
 Zobacz pełną
-[dokumentację Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md), dostępną także
+[dokumentację Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md), dostępną także
 w Pomocy OSPy w sekcji **API**.
 
 ## Aplikacje mobilne i natychmiastowe powiadomienia
@@ -15,7 +15,9 @@ Dla push OSPy nie czeka na połączenie aplikacji. Pasujące zdarzenie trafia do
 
 W **Opcje → Aplikacje mobilne**, pomiędzy kartami **Użytkownicy** i **Bezpieczeństwo**, administrator konfiguruje adres HTTPS przekaźnika push i włącza natychmiastowe powiadomienia. Strona korzysta z tej samej listy sparowanych urządzeń co mobilne API i pokazuje użytkownika, rolę, wersję aplikacji, czas sparowania i ostatniej aktywności, stan push oraz ostatnie udane lub nieudane doręczenie. Dla każdego telefonu można wybrać kategorie: uruchomienie stacji, zatrzymanie stacji, deszcz, diagnostyka, aktualizacje i inne zdarzenia. Można wysłać test, wyrejestrować push albo unieważnić całe urządzenie wraz z tokenami logowania.
 
-OSPy nie przechowuje kluczy Firebase ani tokenu FCM telefonu. Aplikacja mobilna rejestruje token FCM bezpośrednio w przekaźniku; OSPy otrzymuje tylko niejawny identyfikator subskrypcji i sekret podpisu ograniczony do instalacji. Podpisane zdarzenia wysyła oddzielny ograniczony proces roboczy, dlatego brak Internetu lub przekaźnika nie opóźnia harmonogramu ani zaworów. Push jest domyślnie wyłączony, ale edytowalne pole przekaźnika jest wstępnie wypełnione oficjalnym adresem OSPy i wymaga HTTPS. Aktywne urządzenie trzeba najpierw odwołać, zanim jego rekord będzie można trwale usunąć; odwołane rekordy można usuwać pojedynczo lub wszystkie naraz. Ponowne logowanie z tej samej zapisanej instalacji Androida zachowuje jej tożsamość i zastępuje tokeny bez tworzenia kolejnego wiersza. Okresowa synchronizacja przy otwartej aplikacji pozostaje mechanizmem zapasowym. Dokładny kontrakt opisuje [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md#immediate-push-notifications).
+Przycisk **Dziennik komunikacji** otwiera trwałą, pozbawioną tajnych danych diagnostykę parowania, ponownego logowania, odnowienia lub odrzucenia tokenu odświeżania, wylogowania, unieważnienia urządzenia oraz dostarczania push. Administrator może filtrować według urządzenia i użytkownika, wyszukiwać, kopiować widoczne wyniki, wyczyścić historię i ustawić jej kołowy rozmiar. Domyślnie jest to 1000 wpisów; hasła, tokeny, kody drugiego składnika, tokeny FCM i sekrety podpisu nie są zapisywane.
+
+OSPy nie przechowuje kluczy Firebase ani tokenu FCM telefonu. Aplikacja mobilna rejestruje token FCM bezpośrednio w przekaźniku; OSPy otrzymuje tylko niejawny identyfikator subskrypcji i sekret podpisu ograniczony do instalacji. Podpisane zdarzenia wysyła oddzielny ograniczony proces roboczy, dlatego brak Internetu lub przekaźnika nie opóźnia harmonogramu ani zaworów. Push jest domyślnie wyłączony, ale edytowalne pole przekaźnika jest wstępnie wypełnione oficjalnym adresem OSPy i wymaga HTTPS. Aktywne urządzenie trzeba najpierw odwołać, zanim jego rekord będzie można trwale usunąć; odwołane rekordy można usuwać pojedynczo lub wszystkie naraz. Ponowne logowanie z tej samej zapisanej instalacji Androida zachowuje jej tożsamość i zastępuje tokeny bez tworzenia kolejnego wiersza. Okresowa synchronizacja przy otwartej aplikacji pozostaje mechanizmem zapasowym. Dokładny kontrakt opisuje [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 Wspólna stopka OSPy zawiera bezpośredni odnośnik do oficjalnej aplikacji dla systemu Android w Google Play.
 
@@ -293,6 +295,8 @@ Pamiętaj: w poleceniach Raspberry Pi rozróżniana jest wielkość liter.
 wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
+
+Instalator tworzy lub ponownie wykorzystuje `.venv` i uruchamia OSPy za pomocą jego Pythona. Dla istniejącej usługi natywnej wybierz **Prepare or repair the existing OSPy virtual environment**. Ustawienia, wtyczki, gałąź Git, logowanie i tunele zostają zachowane; po nieudanym uruchomieniu przywracana jest poprzednia konfiguracja usługi. Wymagany jest Python 3.11.2 lub nowszy. Zobacz [migrację środowiska](Installation#python-virtual-environment-and-existing-installations).
 
 Menu oddziela wymagania podstawowe od opcjonalnych pakietów MQTT i multimedialnych. Wybierz `/opt` albo katalog domowy użytkownika uruchamiającego skrypt. Instalator nigdy nie usuwa, nie resetuje ani automatycznie nie aktualizuje istniejącego repozytorium Git. Tworzy usługę z wersjonowanego szablonu systemd, uruchamia ją i sprawdza jej stan; w razie błędu pokazuje ostatnie komunikaty usługi. Ponowne uruchomienie jest zalecane tylko po zmianie I²C lub grup. Poprawna instalacja jest dostępna na porcie 8080. Szczegółowa bezpieczna procedura, ręczna aktualizacja i lokalne odzyskiwanie konta znajdują się w dokumencie Pomocy **Clean installation**.
 
@@ -1432,6 +1436,7 @@ Dla TOTP uruchom raz `python setup.py install`, jeśli brakuje obsługi QR. Zesk
 Weryfikacja e-mail jest dostępna tylko wtedy, gdy **E-mail Notifications SSL** jest zainstalowany, uruchomiony oraz ma skonfigurowany serwer SMTP, konto, hasło i odbiorcę. Podczas włączania OSPy natychmiast wysyła kod potwierdzający. Kody logowania są ważne pięć minut i nigdy nie trafiają do kolejki ponownych wysyłek wtyczki.
 
 Po włączeniu zapisz bezpiecznie wyświetlone jednorazowe kody zapasowe. Każdy może raz zastąpić drugi składnik, po czym zostaje usunięty; kody nie są ponownie wyświetlane. Zmiana lub wyłączenie 2FA unieważnia wszystkie zapamiętane logowania przeglądarek. W przypadku utraty telefonu lub braku e-maila użyj kodu zapasowego; bez niego trzeba przywrócić kopię konfiguracji albo lokalnie zresetować 2FA na urządzeniu OSPy.
+* [MCP Server](MCP-Server) — Uwierzytelniony dostęp MCP dla Codex i zgodnych klientów AI: diagnostyka, sterowanie nawadnianiem z ograniczeniem czasu oraz konfiguracja według osobnych uprawnień klientów. Wtyczka udostępnia zarządzanie klientami i tokenami, bieżący wynik instalacji zależności oraz jawną rejestrację narzędzi innych wtyczek.
 
 ----
 

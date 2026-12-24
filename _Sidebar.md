@@ -6,6 +6,7 @@
 - [Installation](Installation)
 - [Programs](Programs)
 - [Official plug-ins](Plugins)
+- [MCP Server](MCP-Server)
 
 **Web interface**
 

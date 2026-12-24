@@ -3,7 +3,7 @@ OSPy Průvodce webovým rozhraním v češtině
 
 ## Nativní mobilní API
 
-Viz úplná [dokumentace Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md), která
+Viz úplná [dokumentace Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md), která
 je dostupná také v Nápovědě OSPy v části **API**.
 
 ## Mobilní aplikace a okamžité notifikace
@@ -14,7 +14,9 @@ Při push doručení OSPy nečeká, až se aplikace připojí. Odpovídající u
 
 V **Nastavení → Mobilní aplikace**, mezi kartami **Uživatelé** a **Zabezpečení**, správce nastaví HTTPS adresu push relay a zapne okamžité notifikace. Push zůstává ve výchozím stavu vypnutý, ale upravitelné pole relay je předvyplněno oficiální adresou OSPy relay. Stránka používá stejný seznam zařízení jako mobilní API a u každého telefonu ukazuje uživatele, roli, verzi aplikace, čas spárování a poslední aktivity, stav push a poslední úspěšné či neúspěšné doručení. Lze zvolit oznámení o spuštění a zastavení stanice, dešti, diagnostice, aktualizacích a ostatních událostech, odeslat test, odregistrovat push nebo zrušit celé zařízení včetně přihlašovacích tokenů. Aktivní zařízení musí být před trvalým smazáním záznamu nejprve odvoláno; odvolané záznamy lze mazat jednotlivě nebo všechny najednou. Opětovné přihlášení ze stejné uložené instalace Androidu použije její původní identitu a nahradí tokeny bez přidání dalšího řádku.
 
-OSPy neukládá Firebase klíče ani FCM token telefonu. Mobilní aplikace zaregistruje FCM token přímo u relay a OSPy dostane pouze identifikátor předplatného a instalační podpisový klíč. Události se odesílají podepsané v samostatném omezeném pracovním vlákně; nedostupný Internet nebo relay proto nezdržuje plánovač ani ventily. Push je ve výchozím stavu vypnutý a vyžaduje HTTPS. Periodická synchronizace v otevřené aplikaci zůstává záložním mechanismem. Přesný kontrakt je v [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md#immediate-push-notifications).
+Tlačítko **Komunikační záznam** otevře trvalou diagnostiku spárování, opětovného přihlášení, obnovy nebo odmítnutí obnovovacího tokenu, odhlášení, zrušení zařízení a doručení push oznámení. Pro dohledání události vložte do vyhledávání hodnotu `X-Request-ID` z telefonu. ID se zobrazuje v tabulce a kopíruje se se záznamem. U starších záznamů a událostí bez požadavku API zůstává prázdné. Správce může záznamy filtrovat podle zařízení a uživatele, kopírovat výsledky, vymazat historii a nastavit počet uchovávaných záznamů. Výchozí počet je 1 000 záznamů. Hesla, tokeny, kódy druhého faktoru ani podpisové údaje se neukládají.
+
+OSPy neukládá Firebase klíče ani FCM token telefonu. Mobilní aplikace zaregistruje FCM token přímo u relay a OSPy dostane pouze identifikátor předplatného a instalační podpisový klíč. Události se odesílají podepsané v samostatném omezeném pracovním vlákně; nedostupný Internet nebo relay proto nezdržuje plánovač ani ventily. Push je ve výchozím stavu vypnutý a vyžaduje HTTPS. Periodická synchronizace v otevřené aplikaci zůstává záložním mechanismem. Přesný kontrakt je v [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 Společný footer OSPy obsahuje přímý odkaz na oficiální aplikaci pro Android v Google Play.
 
@@ -293,6 +295,8 @@ wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
 
+Instalátor vytvoří nebo znovu použije `.venv` a spustí OSPy jeho Pythonem. Pro existující nativní službu zvolte **Prepare or repair the existing OSPy virtual environment**. Nastavení, pluginy, větev Git, přihlášení a tunely zůstanou zachované; při neúspěšném startu se obnoví předchozí konfigurace služby. Je vyžadován Python 3.11.2 nebo novější. Viz [převod prostředí](Installation#python-virtual-environment-and-existing-installations).
+
 Nabídka odděluje základní požadavky od volitelného MQTT a multimediálních balíčků. Lze zvolit instalaci do `/opt` nebo domovského adresáře. Existující Git instalátor nesmaže, neresetuje ani automaticky neaktualizuje. Službu vytvoří z verzované šablony systemd, spustí ji a ověří její stav; při chybě vypíše poslední záznamy služby. Restart je doporučen jen kvůli I²C nebo změně skupin. Úspěšnou instalaci otevřete na portu 8080. Podrobný bezpečný postup, ruční aktualizace a obnova přístupu jsou v dokumentu **Clean installation** v Nápovědě.
 
 ----
@@ -400,7 +404,7 @@ Doba běhu systému Raspberry pi od zapnutí (nebo restartu).
 ## Diagnostika
 Řádek **Databáze** navíc zobrazuje aktivní úložiště nastavení a připravenost SQLite. Tato přechodná verze nadále čte a zapisuje stávající soubory shelve/DBM. Samotná kontrola připravenosti používá pouze dočasnou databázi v paměti a nevytváří soubor ani migraci dat. Pokud podpora SQLite v Pythonu není dostupná, OSPy dál používá shelve/DBM a důvod zobrazí pouze jako pasivní informaci, nikoli jako poruchu systému.
 
-Po každém úspěšném uložení nastavení vytvoří OSPy vedle aktivních souborů shelve/DBM také ověřenou stínovou kopii `options.sqlite3`. Zapíše ji do dočasného souboru a teprve po úspěšné kontrole schématu, klíčů, hodnot a integrity jím nahradí předchozí kopii. Při spuštění OSPy ze stínové kopie nikdy nenačítá nastavení. Selhání synchronizace ponechá autoritativní uložení shelve nedotčené a zobrazí se jako varování v řádku **Databáze**; chybějící stínová kopie čeká na další uložení nastavení.
+Po každém úspěšném uložení nastavení vytvoří OSPy vedle aktivních souborů shelve/DBM také ověřenou stínovou kopii `options.sqlite3`. Zapíše ji do dočasného souboru a teprve po úspěšné kontrole schématu, klíčů, hodnot a integrity jí přejmenováním nahradí předchozí stínovou kopii. Při spuštění OSPy ze stínové kopie nikdy nenačítá nastavení. Selhání synchronizace ponechá autoritativní uložení shelve nedotčené a zobrazí se jako varování v řádku **Databáze**; chybějící stínová kopie čeká na další uložení nastavení.
 
 Při spuštění OSPy porovná autoritativní hodnoty shelve s kontrolními součty SHA-256 uloženými ve stínovém schématu 2. Při této automatické kontrole nerozbaluje hodnoty pickle ze stínové kopie a nikdy je nepoužije k obnově ani spuštění OSPy. Shodná kopie se označí jako ověřená; chybějící, změněné nebo neočekávané klíče a poškození kontrolního součtu či databáze se zobrazí jako varování, zatímco shelve zůstane v provozu. Stínová kopie schématu 1 z předchozí přechodné fáze se nečte a při dalším uložení nastavení se bezpečně nahradí.
 
@@ -418,7 +422,7 @@ Experimentální volba **Upřednostnit ověřené čtení nastavení ze SQLite**
 
 Experimentální volba **Vyžadovat ověřené SQLite pro potvrzení nastavení** v kategorii **Úložiště nastavení** je ve výchozím stavu vypnutá. Po zapnutí smí nový adresář nastavení nahradit aktivní data pouze tehdy, když se v dočasném adresáři úspěšně zapíše a nezávisle ověří shelve/DBM i jeho SQLite kopie. Pokud SQLite není dostupné nebo zápis či ověření selže, OSPy odstraní celý nepotvrzený dočasný adresář, zachová předchozí aktivní nastavení i čas posledního uložení a ohlásí chybu zápisu. Vypnutí obnoví kompatibilní chování s prioritou shelve. Úspěšný přísný zápis lze číst ověřenou SQLite cestou, ale shelve/DBM zůstává formátem ukládání a záloh. Aktivní politiku potvrzení zobrazuje Diagnostika.
 
-Diagnostika uchovává neautoritativní **důkaz migrace SQLite**: počty po sobě jdoucích úspěšných startů s ověřeným čtením a přísných dvojitých zápisů. Chyba vynuluje pouze příslušnou řadu a uloží čas a důvod. Samostatný soubor zapisovaný přes dočasný soubor a následné přejmenování neobsahuje nastavení a nikdy se nepoužívá ke spuštění, obnově ani rozhodování o úložišti.
+Diagnostika uchovává neautoritativní **důkaz migrace SQLite**: počty po sobě jdoucích úspěšných startů s ověřeným čtením a přísných dvojitých zápisů. Chyba vynuluje pouze příslušnou řadu a uloží čas a důvod. Samostatný soubor ukládaný přes dočasný soubor a následné přejmenování neobsahuje nastavení a nikdy se nepoužívá ke spuštění, obnově ani rozhodování o úložišti.
 
 Jazyk rozhraní se při časném startu nadále nejprve načte z platné databáze shelve/DBM. Je-li povoleno ověřené čtení SQLite, bootstrap porovná všechny klíče a kontrolní součty s tímto přesným shelve snímkem a teprve po úplné shodě načte ze SQLite jedinou hodnotu `lang`. Chybějící, starší, rozdílná nebo poškozená SQLite kopie vždy bezpečně použije jazyk ze shelve. Kontrola chybějící databáze sama nevytváří žádný prázdný soubor.
 
@@ -444,9 +448,9 @@ Další diagramy pokrývají priority a souběh zavlažování, déšť a vodní
 
 **Kontrola zabezpečení** pasivně vyhodnocuje HTTPS, anonymní přístup, dvoufaktorové ověřování, autentizaci senzorového API, ochranu API proti CSRF, CORS, heslo senzorů a doporučené bezpečnostní HTTP hlavičky. Heslo senzoru nikdy nezobrazuje a nemění žádné nastavení. Profil **Domácí síť** hodnotí vybrané kompromisy kvůli kompatibilitě jako varování, zatímco profil **Přístup z internetu** vyžaduje šifrovaný, ověřený a omezený přístup. Každý nález obsahuje aktuální stav, doporučení a odkaz na související nastavení. Reverzní proxy může bezpečnostní HTTP hlavičky doplnit až poté, co odpověď opustí OSPy; Diagnostika uvádí pouze to, co může zaručit samotné OSPy.
 
-Zachycené provozní chyby jádra se zobrazují ve **Stavu systému** jako samostatné problémy. Záznam uvádí dotčenou součást, počet opakování, poslední výskyt, technickou příčinu a doporučený postup opravy. Po úspěšném opakování operace se aktivní problém automaticky odstraní; úplný traceback zůstává v záznamu událostí. Očekávané kompatibilní fallbacky se jako chyby nezobrazují.
+Zachycené provozní chyby jádra se zobrazují ve **Stavu systému** jako samostatné problémy. Záznam uvádí dotčenou součást, počet opakování, poslední výskyt, technickou příčinu a doporučený postup opravy. Po úspěšném opakování operace se aktivní problém automaticky odstraní; úplný traceback zůstává v záznamu událostí. Očekávané přechody na kompatibilní náhradní postup se jako chyby nezobrazují.
 
-Rozbalovací sekce **Historie incidentů** uchovává nejvýše 200 posledních problémů i po restartu OSPy. Lze filtrovat všechny, aktivní, vyřešené a restartem přerušené incidenty. Opakování stejného aktivního problému zvyšuje jeho počítadlo místo vytváření duplicit; tabulka uvádí čas otevření, poslední výskyt a vyřešení. Historie se ukládá do omezeného validovaného JSON souboru přes dočasný soubor a následné přejmenování a neukládá celé tracebacky.
+Rozbalovací sekce **Historie incidentů** uchovává nejvýše 200 posledních problémů i po restartu OSPy. Lze filtrovat všechny, aktivní, vyřešené a restartem přerušené incidenty. Opakování stejného aktivního problému zvyšuje jeho počítadlo místo vytváření duplicit; tabulka uvádí čas otevření, poslední výskyt a vyřešení. Historie se zapisuje do dočasného souboru a následným přejmenováním jím nahrazuje omezený validovaný soubor JSON; celé tracebacky se neukládají.
 
 Souhrn systému ukazuje aktuální využití CPU, teplotu CPU, dobu běhu systému, load average, využití CPU procesem OSPy, využití paměti OSPy, počet vláken, informace o platformě a čas posledního obnovení.
 
@@ -702,7 +706,7 @@ Pokud může I2C rozšíření používat jednu z několika alternativních adre
 ### Vlastní rozšíření (ZIP)
 OSPy ověří celý ZIP dříve, než zapíše jediný soubor rozšíření. Archiv musí obsahovat alespoň jeden adresář rozšíření se souborem `__init__.py` a platným UTF-8 souborem `plugin.json`, jehož `id` odpovídá názvu adresáře. Rozšíření může dále obsahovat Python moduly, `README.md` a adresáře `templates`, `static`, `script`, `docs`, `i18n` a `data`. Repozitářový archiv může mít rozšíření v adresáři `plugins/`; vlastní archiv může obsahovat rozšíření přímo v kořeni.
 
-Zakázány jsou absolutní cesty a cesty do nadřazeného adresáře, nepřenositelné názvy, duplicitní cesty nebo identifikátory rozšíření, symbolické odkazy, speciální či šifrované položky a poškozené archivy. Limity jsou 64 MiB stažených ZIP dat, 4 096 položek archivu, 256 rozšíření, 32 MiB na jeden rozbalený soubor, celkem 128 MiB rozbalených dat a kompresní poměr nejvýše 200:1. Při instalaci každého rozšíření se soubory nejprve připraví, stávající adresář `data` se zachová a při chybě výměny nebo spuštění se obnoví předchozí verze.
+Zakázány jsou absolutní cesty a cesty do nadřazeného adresáře, nepřenositelné názvy, duplicitní cesty nebo identifikátory rozšíření, symbolické odkazy, speciální či šifrované položky a poškozené archivy. Omezení jsou 64 MiB stažených ZIP dat, 4 096 položek archivu, 256 rozšíření, 32 MiB na jeden rozbalený soubor, celkem 128 MiB rozbalených dat a kompresní poměr nejvýše 200:1. Při instalaci každého rozšíření se soubory nejprve připraví, stávající adresář `data` se zachová a při chybě výměny nebo spuštění se obnoví předchozí verze.
 
 Správce rozšíření umožňuje do systému OSPy nainstalovat i vlastní rozšíření, které není zveřejněné ve vzdáleném repozitáři (například vaše nějaké osobní rozšíření). Pomocí tlačítka "procházet" zvolíme požadovaný soubor v našem počítači k instalaci do systému OSPy. Soubor rozšíření (zip) musí obsahovat kompletní strukturu rozšíření (init, templates, i18n, readme atd).
 
@@ -1081,7 +1085,7 @@ ospy/images/stations/station1_thumbnail.png
 ```
 Nebo jiné obrázky stanic ve stejném formátu.
 
-Nové zálohy obsahují soubor `ospy-backup.json`, ve kterém je uveden formát zálohy, verze OSPy, čas vytvoření a velikost i kontrolní součet SHA-256 každého souboru. Archiv obsahuje databázi nastavení OSPy, data systémového záznamu a obrázky stanic. Soukromé klíče SSL, kód pluginů a mezipaměť Pythonu jsou záměrně vynechány; datové adresáře pluginů nadále zálohuje samostatný plugin OSPy package Backup. Před obnovou OSPy odmítne nebezpečné cesty v ZIPu, odkazy, šifrované nebo duplicitní položky, nadměrnou velikost či kompresi a každý soubor mimo `ospy/data/` a `ospy/images/stations/`. Limit je 50 000 položek a 512 MB po rozbalení; soubor větší než 1 MB nesmí překročit kompresní poměr 200:1 a nastavený limit nahrávání může být nižší. Každý soubor se ověří podle manifestu a rozbalí do přípravného adresáře. OSPy potom automaticky vytvoří bezpečnostní zálohu stávajícího stavu, nahradí data připravenou a ověřenou sadou a restartuje se. Starší zálohy OSPy bez manifestu zůstávají podporované jako původní formát pouze s daty a procházejí stejnou kontrolou cest a velikosti ZIPu.
+Nové zálohy obsahují soubor `ospy-backup.json`, ve kterém je uveden formát zálohy, verze OSPy, čas vytvoření a velikost i kontrolní součet SHA-256 každého souboru. Archiv obsahuje databázi nastavení OSPy, data systémového záznamu a obrázky stanic. Soukromé klíče SSL, kód pluginů a mezipaměť Pythonu jsou záměrně vynechány; datové adresáře pluginů nadále zálohuje samostatný plugin OSPy package Backup. Před obnovou OSPy odmítne nebezpečné cesty v ZIPu, odkazy, šifrované nebo duplicitní položky, nadměrnou velikost či kompresi a každý soubor mimo `ospy/data/` a `ospy/images/stations/`. Omezení je 50 000 položek a 512 MB po rozbalení; soubor větší než 1 MB nesmí překročit kompresní poměr 200:1 a nastavená nejvyšší velikost nahrávání může být nižší. Každý soubor se ověří podle manifestu a rozbalí do přípravného adresáře. OSPy potom automaticky vytvoří bezpečnostní zálohu stávajícího stavu, nahradí datové adresáře připraveným obsahem a restartuje se. Starší zálohy OSPy bez manifestu zůstávají podporované jako původní formát pouze s daty a procházejí stejnou kontrolou cest a velikosti ZIPu.
 
 Formát zálohy 2 zapisuje hlavní úložiště nastavení, režim ukládání a schéma SQLite. Před archivací živých nastavení OSPy uloží čekající změny a zablokuje souběžné zápisy nastavení. Databázi SQLite zkopíruje transakčně pomocí SQLite Backup API a snímek nezávisle ověří kontrolou integrity, schématu, manifestu záznamů a kontrolních součtů hodnot. Obnova tuto logickou kontrolu po rozbalení zopakuje a odmítne snímek, jehož deklarovaný režim, schéma nebo počet nastavení nesouhlasí. Zálohy s manifestem formátu 1 i starší zálohy bez manifestu zůstávají obnovitelné.
 Aktivní webové relace se nezálohují ani neobnovují; po obnovení je nutné se znovu přihlásit.
@@ -1439,6 +1443,8 @@ Statické soubory jsou dostupné pod `/plugins/plugin_name/static/...`. Soubory 
 * Network Ping Monitor (monitoring dostupnosti 3 zařízení v síti).
 * Weather Dashboard (zobrazení hodnot z ostatních rozšíření ve stylu ručičkových budíků) verze 2.0
 * Termostat
+* [MCP Server](MCP-Server) — Ověřený přístup MCP pro Codex a kompatibilní AI klienty: diagnostika, časově omezené ovládání zavlažování a konfigurace podle samostatných oprávnění klientů. Plugin nabízí správu klientů a tokenů, průběžný výpis instalace závislostí a výslovnou registraci nástrojů ostatních pluginů.
+
 ----
 
 # Odhlásit se

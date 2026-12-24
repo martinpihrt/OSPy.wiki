@@ -1,11 +1,62 @@
 OSPy Changelog
 ====
 
-Older changelog entries are archived in [changelog archive](Changelog-Archive).<br/>
+Older changelog entries are archived in [Changelog old to 2026-07-02.md](https://github.com/martinpihrt/OSPy/blob/master/ospy/docs/Changelog_old_to_2026-07-02.md).<br/>
 OSPy mobile application for remote monitoring and control of OSPy irrigation systems [Google store](https://play.google.com/store/apps/details?id=com.pihrt.ospy.mobile).<br/>
+
+December 24 2026
+----------------
+(Martin Pihrt) - Language catalogs and MCP documentation<br/>
+Refreshed the shared template and completed all seven language catalogs, compiled their MO files and corrected six older Slovak formatting-field errors. Added packaged catalog coverage/format validation and MCP Server to every localized Web Interface Guide extension list. Missing translations use user-approved machine translation with selected Czech/Slovak wording reviewed manually.
+
+(Martin Pihrt) - Python service environment<br/>
+The installer now creates or reuses a verified Python 3.11.2+ virtual environment with access to distribution libraries. Added a runtime-only migration menu for existing native systemd installations, preserving the checkout, settings, login and tunnels. Existing units and unrelated drop-ins are retained; failed startup restores the prior service configuration and running/stopped state. Added executable Bash regression tests for preparation, migration, repeated runs, conflicts, startup failures and recovery.
+
+(Martin Pihrt) - MCP administrator page<br/>
+Updated the operator guide for the MCP Server 1.0.1 interface and live dependency installation. Added actual nested web-route tests for correct redirects after client/token actions and settings, CSRF-protected background installation and sanitized status responses.
+
+(Martin Pihrt) - MCP integration<br/>
+Added an opt-in safety-aware Run-Once mode for the optional MCP Server plugin. The native scheduler carries the request's manual/automatic flag so configured scheduler and rain blocks remain effective. Existing callers retain legacy manual behavior. Added per-station cancellation and synchronized Run-Once snapshots, regression tests and a detailed MCP user guide. System backups now include an integrity-checked online SQLite snapshot of MCP clients, permissions and audit under ospy/data/mcp, with validation before restoration.
+
+December 16 2026
+----------------
+(Martin Pihrt)<br>
+Mobile API refresh recovery now survives a longer network outage when the replacement response was lost. One retry remains available until the original refresh token expires, but only while the replacement has not been used or rotated. Verification of an authenticated request with the replacement closes that allowance; logout, re-pairing and device revocation still prevent recovery. The database migration preserves existing sessions and retains the former five-minute policy for rotations made before the upgrade.
+
+December 12 2026
+----------------
+(Martin Pihrt)<br>
+The Mobile API communication log now displays, searches and copies the request ID for new API events, including failed token refreshes. The SQLite schema update preserves existing records. The README mobile badge follows stable releases in the OSPy Mobile repository directly.
+
+(Martin Pihrt)<br>
+Added a persistent Mobile API communication log in Options → Mobile applications. The local Mobile API SQLite database now retains redacted pairing, token refresh, token rejection, sign-out, device-revocation and push-delivery diagnostics through OSPy restarts. Administrators can filter by device and user, search and copy displayed records, clear history and configure circular retention; the default is 1,000 records and secrets are excluded. Added server-side regression coverage for rejected rotating tokens and circular history.
+
+November 20 2026
+----------------
+(Martin Pihrt)<br>
+Completed the Slovak translation catalog against the current English template and Czech meaning. All active strings are translated, fuzzy markers were removed, technical placeholders were preserved and the compiled MO catalog was regenerated.
+
+(Martin Pihrt)<br>
+Released OSPy 3.0.374. The release adds a persistent orange header warning while unrotated debug logging is enabled, human-readable local timestamps in mobile application administration, and the completed Slovak translation catalog. System Update 1.2.9 now recognizes when the exact `ospy/data/events.log` file prevents creation of the safety backup, explains the problem and can, after explicit confirmation, disable debug logging, delete only that file, retry the backup and continue the update; unattended updates never delete it automatically.
+
+November 19 2026
+----------------
+(Martin Pihrt)<br>
+New plugin: Linux System Updater v1.0.0
+Added a Debian Linux operating-system updater with daily, weekly and monthly checks, manual and delayed automatic package installation, exact package exclusions, APT transaction simulation, live browser output, E-mail Notifications SSL integration using its global recipients, optional reboot and post-boot OSPy confirmation. The worker uses fixed argument lists without a shell, does not block the irrigation scheduler, persists pending automatic work and reboot confirmation, exposes diagnostics health, and includes in-app help, repository documentation and regression coverage. Machine-translated the German, Polish, Russian and Serbian language catalogs from English. This was only a bulk mechanical translation: the resulting wording was not linguistically or contextually reviewed and was not tested in a running OSPy interface. Catalog syntax and format placeholders were checked, but incorrect terminology, grammar or text placement may remain and should be reported or corrected by native speakers. Updated the Czech translation (mo, po, pot files). Added a persistent orange header warning whenever technical debug logging is enabled, because its unrotated `events.log` file can grow until it blocks verified backups and system updates.
+
+Mobile application administration now displays pairing, activity and push-delivery timestamps in the local OSPy time using a concise human-readable format instead of raw ISO values.
+
+## October 30 2026
+-----------
+(Martin Pihrt)<br/>
+Added Android Restore Credentials support to Mobile API v1. An authenticated Play-signed OSPy application can register a WebAuthn restore key for `www.pihrt.com`; a replacement Android phone can verify that key and receive a newly issued token session without backing up a password, 2FA code, access token or refresh token. Registration accepts only the production Google Play signing origin, challenges expire and are consumed by the first verification attempt, and revoking a paired device also invalidates its restore keys. Added persistent schema migration, OpenAPI and API documentation, `setup.py` and CI dependencies, and regression coverage. The matching Android 0.3.36 release adds the Android 17 local-network permission, protects public-address use when permission is declined, backs up only non-secret connection metadata and includes the required production Digital Asset Links file.<br/>
 
 ## October 29 2026
 -----------
+(Martin Pihrt)<br/>
+Anonymous usage statistics now include a stable SHA-256 pseudonym derived locally from the Raspberry Pi board serial. This lets the statistics server distinguish a new OSPy installation or SD card from genuinely new hardware without transmitting the raw board serial; systems without a trustworthy Raspberry Pi serial omit this field. Added regression coverage for device-tree and `/proc/cpuinfo` serial discovery, normalization, hashing and missing or invalid values.<br/>
+
 (Martin Pihrt)<br/>
 Updated the Czech translation (mo, po, pot files).
 Added optional Database Connector storage for built-in OSPy sensor samples and events while preserving the existing local JSON logs and options as the default compatible behavior. Every sensor can select local JSON, the database, or both for writes and can independently select the source used by its log page, graph, and CSV exports. The database plug-in is not a required dependency; a saved database selection is retained during an outage, and sensor processing continues without waiting for database requests. Database operations use a stable sensor log identifier, the original measurement time and a Base64-encoded JSON payload, and are delivered in order by a bounded persistent OSPy queue through a separate background worker without handing them to the plug-in queue. Pending writes and remote deletion markers survive restart, database-only logging falls back to local JSON if the core queue cannot accept a record, retention follows the existing sensor-entry setting, clearing always removes local fallback history and queues remote cleanup when applicable, and sensor deletion is blocked if its durable remote deletion command cannot be queued safely. Added regression coverage for compatibility, queue processing, outages, graph and CSV reads, retention and deletion behavior, and updated the root README and all seven Web Interface Guides.<br/>

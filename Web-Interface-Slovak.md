@@ -4,7 +4,7 @@ OSPy sprievodca webovým rozhraním v slovencine
 ## Natívne mobilné API
 
 Pozrite si úplnú
-[dokumentáciu Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md), ktorá je
+[dokumentáciu Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md), ktorá je
 dostupná aj v Pomoci OSPy v časti **API**.
 
 ## Mobilné aplikácie a okamžité notifikácie
@@ -15,7 +15,9 @@ Pri push doručení OSPy nečaká na pripojenie aplikácie. Zodpovedajúcu udalo
 
 V **Nastavenia → Mobilné aplikácie**, medzi kartami **Používatelia** a **Zabezpečenie**, správca nastaví HTTPS adresu push relay a zapne okamžité notifikácie. Push zostáva predvolene vypnutý, ale upraviteľné pole relay je vopred vyplnené oficiálnou adresou OSPy relay. Stránka používa rovnaký zoznam spárovaných zariadení ako mobilné API a pri každom telefóne zobrazuje používateľa, rolu, verziu aplikácie, čas spárovania a poslednej aktivity, stav push a posledné úspešné alebo neúspešné doručenie. Možno vybrať kategórie spustenia a zastavenia stanice, dažďa, diagnostiky, aktualizácií a ostatných udalostí, odoslať test, odregistrovať push alebo zrušiť celé zariadenie vrátane prihlasovacích tokenov. Aktívne zariadenie sa musí pred trvalým odstránením záznamu najprv odvolať; odvolané záznamy možno odstrániť jednotlivo alebo všetky naraz. Opätovné prihlásenie z rovnakej uloženej inštalácie Androidu použije jej pôvodnú identitu a nahradí tokeny bez pridania ďalšieho riadka.
 
-OSPy neukladá Firebase kľúče ani FCM token telefónu. Mobilná aplikácia zaregistruje FCM token priamo pri relay; OSPy dostane iba nepriehľadný identifikátor predplatného a podpisový kľúč obmedzený na inštaláciu. Podpísané udalosti sa odosielajú v samostatnom obmedzenom pracovnom vlákne, takže nedostupný Internet alebo relay nezdržuje plánovač ani ventily. Push je predvolene vypnutý a vyžaduje HTTPS. Periodická synchronizácia pri otvorenej aplikácii zostáva záložným mechanizmom. Presný kontrakt je v [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/master/api/docs/Mobile_API_v1.md#immediate-push-notifications).
+Tlačidlo **Záznam komunikácie** otvorí trvalú diagnostiku bez tajných údajov pre spárovanie, opätovné prihlásenie, obnovu alebo odmietnutie obnovovacieho tokenu, odhlásenie, odvolanie zariadenia a push doručenie. Správca môže záznamy filtrovať podľa zariadenia a používateľa, vyhľadávať, kopírovať zobrazené výsledky, vymazať históriu a nastaviť jej kruhovú veľkosť. Predvolený počet je 1 000 záznamov; heslá, tokeny, kódy druhého faktora, FCM tokeny ani podpisové tajomstvá sa neukladajú.
+
+OSPy neukladá Firebase kľúče ani FCM token telefónu. Mobilná aplikácia zaregistruje FCM token priamo pri relay; OSPy dostane iba nepriehľadný identifikátor predplatného a podpisový kľúč obmedzený na inštaláciu. Podpísané udalosti sa odosielajú v samostatnom obmedzenom pracovnom vlákne, takže nedostupný Internet alebo relay nezdržuje plánovač ani ventily. Push je predvolene vypnutý a vyžaduje HTTPS. Periodická synchronizácia pri otvorenej aplikácii zostáva záložným mechanizmom. Presný kontrakt je v [Mobile API v1](https://github.com/martinpihrt/OSPy/blob/beta/api/docs/Mobile_API_v1.md#immediate-push-notifications).
 
 Spoločný footer OSPy obsahuje priamy odkaz na oficiálnu aplikáciu pre Android v Google Play.
 
@@ -293,6 +295,8 @@ Pamätajte: Príkazy na Raspberry Pi rozlišujú veľké a malé písmená.
 wget https://raw.githubusercontent.com/martinpihrt/OSPy/master/ospy_setup.sh
 sudo bash ospy_setup.sh
 ```
+
+Inštalátor vytvorí alebo znovu použije `.venv` a spustí OSPy jeho Pythonom. Pre existujúcu natívnu službu vyberte **Prepare or repair the existing OSPy virtual environment**. Nastavenia, pluginy, vetva Git, prihlásenie a tunely zostanú zachované; pri neúspešnom štarte sa obnoví predchádzajúca konfigurácia služby. Vyžaduje sa Python 3.11.2 alebo novší. Pozrite [prevod prostredia](Installation#python-virtual-environment-and-existing-installations).
 
 Ponuka oddeľuje základné požiadavky od voliteľných balíkov MQTT a multimédií. Vyberte `/opt` alebo domovský adresár používateľa, ktorý spustil skript. Inštalátor nikdy nevymaže, neresetuje ani automaticky neaktualizuje existujúcu Git inštaláciu. Službu vytvorí z verzovanej šablóny systemd, spustí ju a overí jej stav; pri chybe zobrazí posledné záznamy služby. Reštart sa odporúča iba po zmene I²C alebo skupín. Úspešná inštalácia je dostupná na porte 8080. Podrobný bezpečný postup, ručná aktualizácia a lokálna obnova účtu sú v dokumente Pomocníka **Clean installation**.
 
@@ -1440,6 +1444,8 @@ Statické súbory sú dostupné pod `/plugins/plugin_name/static/...`. Súbory s
 * Network Ping Monitor (monitoring dostupnosti 3 zariadení v sieti).
 * Weather Dashboard (zobrazenie hodnôt z ostatných rozšírení v štýle ručičkových budíkov) verzia 2.0
 * Termostat
+* [MCP Server](MCP-Server) — Overený prístup MCP pre Codex a kompatibilných AI klientov: diagnostika, časovo obmedzené ovládanie zavlažovania a konfigurácia podľa samostatných oprávnení klientov. Plugin ponúka správu klientov a tokenov, priebežný výpis inštalácie závislostí a výslovnú registráciu nástrojov ostatných pluginov.
+
 ----
 
 # Odhlásiť sa
