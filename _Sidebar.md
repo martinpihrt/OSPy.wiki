@@ -7,6 +7,7 @@
 - [Programs](Programs)
 - [Official plug-ins](Plugins)
 - [MCP Server](MCP-Server)
+- [Setup Wizard (beta)](Setup-Wizard)
 
 **Web interface**
 

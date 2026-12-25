@@ -9,6 +9,7 @@ OSPy — Open Sprinkler Python — is a Raspberry Pi irrigation controller for s
 | I want to… | Documentation |
 | --- | --- |
 | Install OSPy on a Raspberry Pi or Debian system | [Quick start](Getting-Started) · [Complete installation guide](Installation) |
+| Follow connected setup steps (beta) | [Setup Wizard](Setup-Wizard) |
 | Learn the web interface | [Choose a language](Web-Interface) |
 | Create irrigation schedules | [Programs and scheduling](Programs) |
 | Add hardware, integrations or automation | [Official plug-ins](Plugins) |
