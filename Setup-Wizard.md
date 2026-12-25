@@ -1,6 +1,6 @@
 # Setup Wizard
 
-> Available in the beta development branch. This guide is not part of stable OSPy 3.0.378.
+> Available in the current master and beta branches.
 
 ## English
 
@@ -12,7 +12,7 @@ Progress belongs to the current signed-in browser session, independently for eac
 
 All interface text uses gettext and ships in English, Czech, Slovak, German, Polish, Russian and Serbian. New translations were machine-assisted with reviewed Czech wording and corrected technical terms; this is not a full linguistic review of every locale.
 
-Eleven original owner-provided screenshots now illustrate WEDOS nameservers, Cloudflare DNS/nameservers, the tunnel list, route order, both route forms and MCP dependency preparation, its externally managed Python failure, installation in the virtual environment and successful completion. The owner explicitly approved publishing the nine initial screenshots with their visible example domain, tunnel name and partly masked IP prefixes; two later installation-log screenshots contain generic paths and public package details. Original pixels are unchanged and filenames contain no account e-mail. The detailed tunnel overview containing a private IP and a token panel is not included. Shared screenshots retain the actual provider UI language and have translated captions in all seven locales; a locale-specific image can override the shared asset. Examples open at full size and stay collapsed for an existing configuration. See [screenshot contribution instructions](https://github.com/martinpihrt/OSPy/blob/beta/static/images/wizard/README.md).
+Eleven original owner-provided screenshots now illustrate WEDOS nameservers, Cloudflare DNS/nameservers, the tunnel list, route order, both route forms and MCP dependency preparation, its externally managed Python failure, installation in the virtual environment and successful completion. The owner explicitly approved publishing the nine initial screenshots with their visible example domain, tunnel name and partly masked IP prefixes; two later installation-log screenshots contain generic paths and public package details. Original pixels are unchanged and filenames contain no account e-mail. The detailed tunnel overview containing a private IP and a token panel is not included. Shared screenshots retain the actual provider UI language and have translated captions in all seven locales; a locale-specific image can override the shared asset. Examples open at full size and stay collapsed for an existing configuration. See [screenshot contribution instructions](https://github.com/martinpihrt/OSPy/blob/master/static/images/wizard/README.md).
 
 Provider instructions were checked against [Cloudflare Tunnel setup](https://developers.cloudflare.com/tunnel/get-started/), [WEDOS/ VEDOS DNS administration](https://kb.vedos.cz/domeny/dns-servery/), [OpenAI custom MCP setup](https://developers.openai.com/api/docs/guides/custom-mcp-server) and [Shelly Cloud API](https://shelly-api-docs.shelly.cloud/cloud-control-api/). Consult the [MCP guide](MCP-Server) for exact proxy paths and client configuration. Existing domain and e-mail records must be reviewed before a nameserver change; creating a tunnel does not require transferring domain registration.
 
